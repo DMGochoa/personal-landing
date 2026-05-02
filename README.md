@@ -19,6 +19,12 @@ The containerized app runs at `http://localhost:8080`.
 
 Use this as the default way to review the site. Rebuild the container after source changes.
 
+The Docker service binds to `127.0.0.1:8080` only. To expose it through Tailscale, publish the localhost service from the host:
+
+```bash
+tailscale serve http://127.0.0.1:8080
+```
+
 ## Optional Local Development
 
 ```bash

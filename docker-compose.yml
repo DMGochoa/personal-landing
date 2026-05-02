@@ -2,6 +2,13 @@ services:
   landing:
     build: .
     ports:
-      - "8080:80"
+      - "127.0.0.1:8080:8080"
     restart: unless-stopped
-
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
