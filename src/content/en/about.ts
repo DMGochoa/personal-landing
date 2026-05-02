@@ -15,10 +15,10 @@ export const about: ProfileContent["about"] = {
     "I look for opportunities that challenge me to learn, build, teach, and collaborate in demanding technical environments.",
   ],
   image: {
-    src: "",
-    alt: "Data engineering workspace, technical talk, or field project image",
+    src: "/images/technical-meeting.jpg",
+    alt: "Diego participating in a technical stakeholder meeting",
     caption:
-      "Recommended image: a real photo from a technical talk, class, dashboard review, or project setting. Save it as /images/about-work.jpg.",
+      "Technical consulting work combines data, context, and stakeholder conversations.",
   },
   stats: [
     { value: "Cloud", label: "GCP and AWS data workflows" },
@@ -26,4 +26,3 @@ export const about: ProfileContent["about"] = {
     { value: "Teaching", label: "Backend, frontend, and fullstack fundamentals" },
   ],
 };
-

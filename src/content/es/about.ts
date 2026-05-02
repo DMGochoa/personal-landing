@@ -15,10 +15,10 @@ export const about: ProfileContent["about"] = {
     "Busco oportunidades que me reten a aprender, construir, ensenar y colaborar en entornos tecnicos exigentes.",
   ],
   image: {
-    src: "",
-    alt: "Espacio de trabajo de datos, charla tecnica o imagen de proyecto en campo",
+    src: "/images/technical-meeting.jpg",
+    alt: "Diego participando en una reunion tecnica con actores del proyecto",
     caption:
-      "Imagen recomendada: una foto real de una charla tecnica, clase, revision de dashboard o proyecto. Guardala como /images/about-work.jpg.",
+      "La consultoria tecnica combina datos, contexto y conversaciones con actores clave.",
   },
   stats: [
     { value: "Cloud", label: "Flujos de datos en GCP y AWS" },
@@ -26,4 +26,3 @@ export const about: ProfileContent["about"] = {
     { value: "Docencia", label: "Fundamentos backend, frontend y fullstack" },
   ],
 };
-
