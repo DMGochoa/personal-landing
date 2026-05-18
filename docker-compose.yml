@@ -12,3 +12,15 @@ services:
     tmpfs:
       - /tmp
       - /var/cache/nginx
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARED_TOKEN}
+    restart: unless-stopped
+    depends_on:
+      - landing
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true

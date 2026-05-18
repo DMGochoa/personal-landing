@@ -25,6 +25,44 @@ The Docker service binds to `127.0.0.1:8080` only. To expose it through Tailscal
 tailscale serve http://127.0.0.1:8080
 ```
 
+## Cloudflare Tunnel
+
+For public access through `diegomoreno.lat`, create a Cloudflare Tunnel and put the connector token in a local `.env` file on the server:
+
+```bash
+cp .env.example .env
+```
+
+Then edit `.env`:
+
+```env
+CLOUDFLARED_TOKEN=your-cloudflare-token
+```
+
+Start both the landing page and Cloudflare connector:
+
+```bash
+docker compose up --build -d
+```
+
+In Cloudflare Zero Trust, configure the tunnel public hostnames like this:
+
+```txt
+Hostname: diegomoreno.lat
+Service type: HTTP
+Service URL: landing:8080
+```
+
+Optionally add:
+
+```txt
+Hostname: www.diegomoreno.lat
+Service type: HTTP
+Service URL: landing:8080
+```
+
+The `cloudflared` container runs in the same Docker network as the `landing` service, so it must use `landing:8080`, not `localhost:8080`.
+
 ## Optional Local Development
 
 ```bash
