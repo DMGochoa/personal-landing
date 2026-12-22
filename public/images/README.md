@@ -2,12 +2,13 @@
 
 Use real, high-quality images whenever possible. Prefer `.jpg` or `.webp`, around 1600px wide, compressed for web.
 
-Recommended slots:
+Current files:
 
-- `hero`: professional portrait. Set the source in `src/content/en/hero.ts` and `src/content/es/hero.ts`.
-- `about`: real photo from a technical talk, class, dashboard review, project workspace, or field project. Suggested path: `/images/about-work.jpg`.
-- `projects`: one image per featured project. Good options are dashboard screenshots, architecture diagrams, app screens, notebook outputs, or before/after result views. Suggested path pattern: `/images/project-name.jpg`.
-- `education`: optional future slot for graduation, teaching, or certification visuals. Keep it secondary so it does not distract from experience.
+- `pereira-roads.webp`: road map behind the hero animation (from the thesis, map data © OpenStreetMap contributors). It must stay aligned with `src/data/cameras.ts`.
+- `social-card-2026-12.jpg`: 1200x630 preview for shared links, referenced in `index.html`.
+- `technical-meeting.jpg`: photo in the profile section.
+
+Optional slots: `image` in `about.ts` and in each item of `projects.ts`. Do not publish images with readable licence plates or other personal data.
 
 After adding an image file here, set the matching `src` field in the content files, for example:
 

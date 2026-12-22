@@ -1,28 +1,24 @@
 import type { ProfileContent } from "../../types";
 
-/**
- * Resumen de perfil para el sitio en espanol.
- * Usar para posicionamiento personal, parrafos cortos, imagen opcional y metricas del hero.
- */
+/** Perfil personal, foto y herramientas usadas en trabajo real (ver experiencia y tesis). */
 export const about: ProfileContent["about"] = {
-  eyebrow: "Perfil",
-  title: "Un ingeniero de datos con mentalidad docente y disciplina de constructor.",
-  description:
-    "Mi trabajo conecta plataformas cloud, analitica, productos de datos para politica publica y educacion tecnica.",
+  title: "Perfil",
   paragraphs: [
-    "Me apasiona la tecnologia y me mueve la curiosidad. Combino una base en ingenieria electrica con experiencia practica en ingenieria de datos.",
-    "Mi trayectoria como deportista de alto rendimiento fortalecio mi forma de trabajar en equipo: calma, paciencia, criterio y foco en objetivos comunes.",
-    "Busco oportunidades que me reten a aprender, construir, ensenar y colaborar en entornos tecnicos exigentes.",
+    "Vengo de la ingeniería eléctrica y llegué a los datos por curiosidad. Hoy diseño plataformas en la nube. También he investigado sobre ciudades inteligentes y fui profesor universitario durante más de tres años.",
+    "Fui deportista de alto rendimiento, y de ahí viene mi forma de trabajar en equipo: calma, paciencia, criterio y foco en objetivos comunes.",
+    "Busco retos que me exijan aprender, construir, enseñar y colaborar.",
   ],
   image: {
     src: "/images/technical-meeting.jpg",
-    alt: "Diego participando en una reunion tecnica con actores del proyecto",
-    caption:
-      "La consultoria tecnica combina datos, contexto y conversaciones con actores clave.",
+    alt: "Diego en una reunión técnica con actores de un proyecto",
+    caption: "Discusión de resultados con actores de un proyecto de consultoría.",
   },
-  stats: [
-    { value: "Cloud", label: "Flujos de datos en GCP y AWS" },
-    { value: "PySpark", label: "Pipelines de datos escalables" },
-    { value: "Docencia", label: "Fundamentos backend, frontend y fullstack" },
+  toolsTitle: "Herramientas con las que trabajo",
+  tools: [
+    { area: "Datos", items: "PySpark, Kafka, Delta Lake, PostgreSQL, BigQuery" },
+    { area: "Google Cloud", items: "Dataproc, Cloud Composer, Workflows" },
+    { area: "AWS", items: "Glue, Step Functions, S3" },
+    { area: "Visión por computador", items: "YOLOv8, ByteTrack, OCR" },
+    { area: "Desarrollo", items: "Python, FastAPI, SQLAlchemy, React" },
   ],
 };

@@ -15,14 +15,14 @@ Personal bilingual landing page and resume-style portfolio built with React, Vit
 docker compose up --build
 ```
 
-The containerized app runs at `http://localhost:8080`.
+The containerized app runs at `http://localhost:8081`.
 
 Use this as the default way to review the site. Rebuild the container after source changes.
 
-The Docker service binds to `127.0.0.1:8080` only. To expose it through Tailscale, publish the localhost service from the host:
+The Docker service binds to `127.0.0.1:8081` only (port 8080 inside the container). To expose it through Tailscale, publish the localhost service from the host:
 
 ```bash
-tailscale serve http://127.0.0.1:8080
+tailscale serve http://127.0.0.1:8081
 ```
 
 ## Cloudflare Tunnel
@@ -86,4 +86,4 @@ Profile content is split by language and section:
 - `src/content/en/`
 - `src/content/es/`
 
-Each language folder has one file per section: `hero.ts`, `about.ts`, `experience.ts`, `projects.ts`, `education.ts`, `contact.ts`, plus an `index.ts` that assembles the page content. To add a project, edit the matching `projects.ts` file for each language. Components read the structured data, so new projects do not require UI changes.
+Each language folder has one file per section: `hero.ts`, `thesis.ts`, `experience.ts`, `projects.ts`, `about.ts`, `education.ts`, `contact.ts`, `meta.ts`, plus an `index.ts` that assembles the page content. To add a project, edit the matching `projects.ts` file for each language. Components read the structured data, so new projects do not require UI changes. The projects section stays hidden while its `items` list is empty.

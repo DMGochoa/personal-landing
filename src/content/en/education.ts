@@ -1,36 +1,32 @@
 import type { ProfileContent } from "../../types";
 
-/**
- * Education and certifications for the English site.
- * Add formal degrees first, then short certification names. Keep each entry concise.
- */
+/** Formal studies in reverse chronological order, then certifications and courses. */
 export const education: ProfileContent["education"] = {
-  eyebrow: "Education and credentials",
-  title: "Formal engineering training with continuous data and cloud learning.",
+  title: "Education",
   items: [
     {
-      institution: "Universidad Tecnologica de Pereira",
-      degree: "Master's degree, Electrical Engineering",
-      period: "August 2022 - March 2025",
+      institution: "Universidad Tecnológica de Pereira",
+      degree: "Master's in Electrical Engineering",
+      period: "August 2022 – February 2027",
+      note: "Outstanding thesis. Graduation on February 25, 2027.",
     },
     {
       institution: "Jala University",
       degree: "QA Automation Engineer",
-      period: "January 2023 - May 2023",
+      period: "January 2023 – May 2023",
     },
     {
-      institution: "Universidad Tecnologica de Pereira",
+      institution: "Universidad Tecnológica de Pereira",
       degree: "Electrical Engineering",
-      period: "July 2016 - July 2022",
+      period: "July 2016 – July 2022",
     },
   ],
-  certificationsTitle: "Certifications",
+  certificationsTitle: "Certifications and courses",
   certifications: [
-    { name: "Professional Data Engineer Certification" },
-    { name: "Python Data Structures" },
-    { name: "Business Analytics for Data Science" },
-    { name: "Terminal and Command Line Introduction" },
-    { name: "Tableau: Data Visualization and Storytelling for Business" },
+    "Professional Data Engineer, Google Cloud",
+    "Python Data Structures",
+    "Business Analytics for Data Science",
+    "Terminal and Command Line Introduction",
+    "Tableau: Data Visualization and Storytelling for Business",
   ],
 };
-

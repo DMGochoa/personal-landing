@@ -1,24 +1,9 @@
 export type Locale = "en" | "es";
 
-export type SocialLink = {
-  label: string;
-  href: string;
-};
-
-export type HeroContent = {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  location: string;
-  primaryCta: string;
-  secondaryCta: string;
-  portrait: ImageAsset;
-};
-
-export type SectionCopy = {
-  eyebrow?: string;
-  title: string;
-  description?: string;
+export type ImageAsset = {
+  src: string;
+  alt: string;
+  caption?: string;
 };
 
 export type ExperienceItem = {
@@ -33,16 +18,7 @@ export type EducationItem = {
   institution: string;
   degree: string;
   period: string;
-};
-
-export type CertificationItem = {
-  name: string;
-};
-
-export type ImageAsset = {
-  src: string;
-  alt: string;
-  caption?: string;
+  note?: string;
 };
 
 export type ProjectItem = {
@@ -53,7 +29,14 @@ export type ProjectItem = {
   image?: ImageAsset;
   githubUrl?: string;
   demoUrl?: string;
-  status?: string;
+};
+
+/** Two measurements of the same thing. `value` sets the bar length, `display` is the printed figure. */
+export type Finding = {
+  title: string;
+  body: string;
+  measure: string;
+  bars: Array<{ label: string; value: number; display: string; highlight?: boolean }>;
 };
 
 export type ProfileContent = {
@@ -63,42 +46,67 @@ export type ProfileContent = {
     description: string;
   };
   nav: {
-    about: string;
+    thesis: string;
     experience: string;
     projects: string;
+    about: string;
     education: string;
     contact: string;
   };
-  hero: HeroContent;
-  about: SectionCopy & {
-    image?: ImageAsset;
-    paragraphs: string[];
-    stats: Array<{ value: string; label: string }>;
+  hero: {
+    name: string;
+    role: string;
+    subtitle: string;
+    primaryCta: string;
+    secondaryCta: string;
+    mapAlt: string;
+    mapCaption: string;
   };
-  experience: SectionCopy & {
+  thesis: {
+    title: string;
+    summary: string[];
+    facts: Array<{ label: string; value: string }>;
+    pipelineTitle: string;
+    pipeline: Array<{ name: string; detail: string }>;
+    findingsTitle: string;
+    findings: Finding[];
+    outputsTitle: string;
+    outputs: Array<{ title: string; status: string; detail: string }>;
+  };
+  experience: {
+    title: string;
     items: ExperienceItem[];
   };
-  projects: SectionCopy & {
-    emptyState: string;
+  /** The section and its nav link stay hidden while `items` is empty. */
+  projects: {
+    title: string;
     items: ProjectItem[];
   };
-  education: SectionCopy & {
+  about: {
+    title: string;
+    paragraphs: string[];
+    image?: ImageAsset;
+    toolsTitle: string;
+    tools: Array<{ area: string; items: string }>;
+  };
+  education: {
+    title: string;
     items: EducationItem[];
     certificationsTitle: string;
-    certifications: CertificationItem[];
+    certifications: string[];
   };
-  contact: SectionCopy & {
-    emailLabel: string;
-    socialLabel: string;
+  contact: {
+    title: string;
     availability: string;
   };
   labels: {
-    present: string;
-    stack: string;
-    featured: string;
     language: string;
-    openLink: string;
-    showMore: string;
-    showLess: string;
+    openMenu: string;
+    closeMenu: string;
+    skipToContent: string;
+    pauseMap: string;
+    playMap: string;
+    viewCode: string;
+    viewDemo: string;
   };
 };

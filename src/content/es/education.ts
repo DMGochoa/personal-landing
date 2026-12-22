@@ -1,36 +1,32 @@
 import type { ProfileContent } from "../../types";
 
-/**
- * Educacion y certificaciones para el sitio en espanol.
- * Agrega primero estudios formales y luego nombres cortos de certificaciones.
- */
+/** Estudios formales en orden cronológico inverso, seguidos de certificaciones y cursos. */
 export const education: ProfileContent["education"] = {
-  eyebrow: "Educacion y credenciales",
-  title: "Formacion en ingenieria y aprendizaje continuo en datos y cloud.",
+  title: "Educación",
   items: [
     {
-      institution: "Universidad Tecnologica de Pereira",
-      degree: "Maestria en Ingenieria Electrica",
-      period: "Agosto 2022 - Marzo 2025",
+      institution: "Universidad Tecnológica de Pereira",
+      degree: "Maestría en Ingeniería Eléctrica",
+      period: "Agosto 2022 – Febrero 2027",
+      note: "Tesis sobresaliente. Grado el 25 de febrero de 2027.",
     },
     {
       institution: "Jala University",
       degree: "QA Automation Engineer",
-      period: "Enero 2023 - Mayo 2023",
+      period: "Enero 2023 – Mayo 2023",
     },
     {
-      institution: "Universidad Tecnologica de Pereira",
-      degree: "Ingenieria Electrica",
-      period: "Julio 2016 - Julio 2022",
+      institution: "Universidad Tecnológica de Pereira",
+      degree: "Ingeniería Eléctrica",
+      period: "Julio 2016 – Julio 2022",
     },
   ],
-  certificationsTitle: "Certificaciones",
+  certificationsTitle: "Certificaciones y cursos",
   certifications: [
-    { name: "Professional Data Engineer Certification" },
-    { name: "Python Data Structures" },
-    { name: "Curso de Analisis de Negocios para Ciencia de Datos" },
-    { name: "Curso de Introduccion a la Terminal y Linea de Comandos" },
-    { name: "Curso de Tableau: Visualizacion de Datos y Storytelling para Negocios" },
+    "Professional Data Engineer, Google Cloud",
+    "Python Data Structures",
+    "Análisis de Negocios para Ciencia de Datos",
+    "Introducción a la Terminal y Línea de Comandos",
+    "Tableau: Visualización de Datos y Storytelling para Negocios",
   ],
 };
-

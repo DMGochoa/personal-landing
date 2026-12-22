@@ -1,22 +1,15 @@
-import type { HeroContent } from "../../types";
+import type { ProfileContent } from "../../types";
 
-/**
- * Contenido principal del primer pantallazo en espanol.
- * Mantenerlo corto y contundente: rol, nombre, propuesta profesional, ubicacion y CTAs.
- */
-export const hero: HeroContent = {
-  eyebrow: "Ingeniero Electrico | Ingeniero de Datos",
-  title: "Diego Moreno Gallon",
+/** Primer pantallazo: quién es Diego, qué hace y la leyenda del mapa animado. */
+export const hero: ProfileContent["hero"] = {
+  name: "Diego Moreno Gallón",
+  role: "Ingeniero de datos e ingeniero eléctrico en Pereira, Colombia",
   subtitle:
-    "Construyo pipelines de datos confiables en la nube, bases analiticas y experiencias de aprendizaje tecnico en ingenieria de datos, analitica y tecnologia aplicada.",
-  location: "Pereira, Risaralda, Colombia",
-  primaryCta: "Ver experiencia",
+    "Construyo plataformas de datos en la nube que llevan la información desde donde se genera hasta donde se decide. En mi maestría lo hice con cámaras de tráfico a escala de ciudad.",
+  primaryCta: "Ver la tesis",
   secondaryCta: "Contactarme",
-  portrait: {
-    src: "",
-    alt: "Retrato de Diego Moreno Gallon",
-    caption:
-      "Usa aqui un retrato profesional nitido. Un fondo neutro funciona mejor que una foto de evento con mucho ruido.",
-  },
+  mapAlt:
+    "Mapa animado de la red vial de Pereira: vehículos simulados recorren la ciudad y las cámaras se iluminan cuando detectan uno.",
+  mapCaption:
+    "Tráfico simulado sobre la red vial real de Pereira. Cada destello es una cámara leyendo una placa. Versión reducida del simulador de mi tesis.",
 };
-

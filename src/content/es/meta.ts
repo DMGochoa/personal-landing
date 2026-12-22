@@ -1,30 +1,28 @@
 import type { ProfileContent } from "../../types";
 
-/**
- * Metadatos de pagina y etiquetas de navegacion para el sitio en espanol.
- * Edita este archivo para cambiar titulos del navegador, descripcion SEO o textos del menu superior.
- */
+/** Título y descripción de la página, menú y textos de la interfaz. */
 export const meta: ProfileContent["meta"] = {
-  title: "Diego Moreno Gallon | Ingeniero de Datos",
+  title: "Diego Moreno Gallón | Ingeniero de datos",
   description:
-    "Ingeniero Electrico e Ingeniero de Datos enfocado en pipelines cloud-native, analitica y productos de datos.",
+    "Ingeniero de datos e ingeniero eléctrico en Pereira, Colombia. Plataformas de datos en la nube y una tesis de big data para cámaras de tráfico en ciudades inteligentes.",
 };
 
 export const nav: ProfileContent["nav"] = {
-  about: "Perfil",
+  thesis: "Tesis",
   experience: "Experiencia",
   projects: "Proyectos",
-  education: "Educacion",
+  about: "Perfil",
+  education: "Educación",
   contact: "Contacto",
 };
 
 export const labels: ProfileContent["labels"] = {
-  present: "Presente",
-  stack: "Stack",
-  featured: "Destacado",
   language: "Idioma",
-  openLink: "Abrir enlace",
-  showMore: "Ver mas",
-  showLess: "Ver menos",
+  openMenu: "Abrir menú",
+  closeMenu: "Cerrar menú",
+  skipToContent: "Saltar al contenido",
+  pauseMap: "Pausar el mapa",
+  playMap: "Animar el mapa",
+  viewCode: "Ver código",
+  viewDemo: "Ver demo",
 };
-

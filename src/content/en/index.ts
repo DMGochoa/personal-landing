@@ -6,6 +6,7 @@ import { experience } from "./experience";
 import { hero } from "./hero";
 import { labels, meta, nav } from "./meta";
 import { projects } from "./projects";
+import { thesis } from "./thesis";
 
 /**
  * English content assembler.
@@ -16,6 +17,7 @@ export const en: ProfileContent = {
   meta,
   nav,
   hero,
+  thesis,
   about,
   experience,
   projects,

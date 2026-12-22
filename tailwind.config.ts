@@ -1,26 +1,22 @@
 import type { Config } from "tailwindcss";
 
+// Palette drawn from Colombian road signs (green) and licence plates (yellow).
 export default {
   content: ["./index.html", "./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        ink: "#1f2933",
-        paper: "#f7f3ea",
-        clay: "#b46a55",
-        moss: "#4f6f52",
-        steel: "#52677a",
-        line: "#d8d0c2",
+        ink: "#13231d",
+        slate: "#4a5d55",
+        sign: "#0b4f3c",
+        plate: "#ffcf00",
+        mist: "#edf3f0",
+        road: "#c3d1ca",
       },
       fontFamily: {
-        sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
-        display: ["Fraunces", "Georgia", "serif"],
-      },
-      boxShadow: {
-        soft: "0 18px 45px rgba(31, 41, 51, 0.10)",
+        sans: ["Overpass Variable", "Overpass", "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },
   plugins: [],
 } satisfies Config;
-
