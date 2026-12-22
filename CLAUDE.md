@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Landing personal y portafolio bilingüe (EN/ES) de Diego Moreno Gallon, publicada en https://diegomoreno.lat/.
-SPA estática: React 18, Vite 6, TypeScript 5.7 y Tailwind CSS 3. No tiene backend, router, base de datos ni tests.
+CV en línea y portafolio bilingüe (EN/ES) de Diego Moreno Gallón, publicado en https://diegomoreno.lat/.
+Sitio estático: React 18, Vite 6, TypeScript 5.7 y Tailwind CSS 3. No tiene backend, router, base de datos ni tests.
 
 ## Comandos
 
@@ -17,16 +17,21 @@ Antes de dar un cambio por terminado, ejecuta `npm run lint` y `npm run build`: 
 
 ## Arquitectura
 
-- `src/App.tsx`: estructura de la página, header, hero y secciones simples. También contiene las constantes `EMAIL`, `LINKEDIN` y `GITHUB`.
-- `src/components/Thesis.tsx`: sección de la tesis (flujo por etapas y comparaciones con barras).
-- `src/components/TrafficMap.tsx` y `trafficSimulation.ts`: mapa animado del hero en canvas, versión reducida del simulador de la tesis. Se detiene fuera de pantalla, tiene botón de pausa e inicia quieto con `prefers-reduced-motion`.
+Dos páginas, cada una con su HTML de entrada (declarados en `vite.config.ts`) para tener título y vista previa propios. Ambas cargan la misma app; no hay router, `src/App.tsx` elige la vista según la ruta:
+
+- `/` (`index.html`): el CV, en `src/components/Resume.tsx`. Ahí están el correo y los perfiles. Incluye el diseño de impresión (`print:`) que usa el botón "Guardar como PDF".
+- `/projects/smart-city-cameras` (`projects/smart-city-cameras/index.html`): la tesis, en `ThesisPage.tsx` (portada con mapa) y `Thesis.tsx` (contenido).
+
+Para agregar la página de otro proyecto: un HTML de entrada, su ruta en `vite.config.ts` y `App.tsx`, su componente y `pageUrl` en `projects.ts`.
+
+- `src/components/TrafficMap.tsx` y `trafficSimulation.ts`: mapa animado en canvas, versión reducida del simulador de la tesis. Se detiene fuera de pantalla, tiene botón de pausa e inicia quieto con `prefers-reduced-motion`.
 - `src/data/cameras.ts`: posición de las cámaras, en px del mapa `pereira-roads.webp`. Si cambia uno, cambia el otro.
 - `src/types.ts`: `ProfileContent`, el contrato que deben cumplir ambos idiomas.
 - `src/content/{en,es}/`: un archivo por sección; cada `index.ts` los ensambla y `src/content/index.ts` exporta `Record<Locale, ProfileContent>`.
 - `public/images/`: imágenes, referenciadas como `/images/archivo.jpg`. Ver las recomendaciones en su `README.md`.
 - `tailwind.config.ts`: paleta (`ink`, `slate`, `sign`, `plate`, `mist`, `road`) y fuente Overpass, servida desde el propio sitio con `@fontsource-variable/overpass`.
 
-El idioma inicial es inglés; la elección se guarda en `localStorage` (`locale`). Al cambiarlo se actualizan `<html lang>`, el título y los meta tags desde el cliente. Los crawlers que no ejecutan JS solo ven los valores de `index.html`, que hay que mantener a mano.
+El idioma inicial es inglés; la elección se guarda en `localStorage` (`locale`). Al cambiarlo se actualizan `<html lang>`, el título y los meta tags desde el cliente. Los crawlers que no ejecutan JS solo ven los valores de cada HTML de entrada, que hay que mantener a mano.
 
 ## Convenciones
 
@@ -36,8 +41,10 @@ El idioma inicial es inglés; la elección se guarda en `localStorage` (`locale`
 - Las cifras de `thesis.ts` provienen de la presentación de la defensa: no las redondees ni amplíes su alcance (un nodo, prototipo local, 27 placas de un video).
 - No publiques imágenes con placas legibles ni otros datos personales (Ley 1581 de 2012).
 - Experiencia y educación van en orden cronológico inverso.
-- La sección de proyectos y su enlace se ocultan mientras `projects.items` esté vacío.
-- Diseño: verde de señal vial como color base y amarillo de placa solo como acento (botón principal, detecciones, estado activo). Sin tarjetas, sin etiquetas en mayúsculas sobre los títulos y sin más animaciones que el mapa.
+- Si cambias el CV, revisa también el PDF: debe quedar en dos páginas A4, sin roles ni estudios partidos.
+- Diseño: verde de señal vial como color base y amarillo de placa como acento. La profundidad sale de capas: fondo `bg-sign-lit`, hoja `shadow-sheet` y piezas `shadow-raised`. Movimiento: solo el mapa y la línea de tiempo que avanza con el scroll. Sin etiquetas en mayúsculas sobre los títulos.
+- Todo elemento visual nuevo del CV necesita su variante `print:`; el PDF es plano y en blanco a propósito.
+- Los íconos de `skills.groups` y `thesis.pipeline` se asignan por orden (`SKILL_ICONS`, `STAGE_ICONS`): si reordenas el contenido, reordénalos.
 
 ## Despliegue
 

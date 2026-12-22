@@ -9,10 +9,10 @@ const CORRIDOR = { x: 295, y: 222, w: 570, h: 248 };
 const DESKTOP_WIDTH = 1024;
 
 /** Desktop: the corridor sits to the right of the headline. Narrow screens: it fills the width. */
-function frameCorridor(width: number, height: number) {
+function frameCorridor(width: number, height: number, centerY: number) {
   const wide = width >= DESKTOP_WIDTH;
   const target = wide
-    ? { x: width * 0.47, w: width * 0.5, cy: height * 0.5 }
+    ? { x: width * 0.47, w: width * 0.5, cy: height * centerY }
     : { x: width * 0.03, w: width * 0.94, cy: height * 0.5 };
   const scale = target.w / CORRIDOR.w;
   return {
@@ -22,7 +22,12 @@ function frameCorridor(width: number, height: number) {
   };
 }
 
-function draw(canvas: HTMLCanvasElement, simulation: Simulation, roads: HTMLImageElement) {
+function draw(
+  canvas: HTMLCanvasElement,
+  simulation: Simulation,
+  roads: HTMLImageElement,
+  centerY: number
+) {
   const context = canvas.getContext("2d");
   if (!context) return;
 
@@ -34,7 +39,7 @@ function draw(canvas: HTMLCanvasElement, simulation: Simulation, roads: HTMLImag
     canvas.height = Math.round(height * ratio);
   }
 
-  const view = frameCorridor(width, height);
+  const view = frameCorridor(width, height, centerY);
   const px = (width < 640 ? 0.7 : 1) / view.scale; // mark unit: one screen px, smaller on phones
   context.setTransform(1, 0, 0, 1, 0, 0);
   context.clearRect(0, 0, canvas.width, canvas.height);
@@ -90,11 +95,15 @@ function draw(canvas: HTMLCanvasElement, simulation: Simulation, roads: HTMLImag
 export function TrafficMap({
   alt,
   caption,
+  centerY = 0.5,
   pauseLabel,
   playLabel,
 }: {
   alt: string;
-  caption: string;
+  /** Without a caption the map works as a backdrop: only the credit and the pause button show. */
+  caption?: string;
+  /** Vertical centre of the cameras on wide screens, as a fraction of the height. */
+  centerY?: number;
   pauseLabel: string;
   playLabel: string;
 }) {
@@ -117,7 +126,7 @@ export function TrafficMap({
     const simulation = simulationRef.current;
     const roads = new Image();
     roadsRef.current = roads;
-    const render = () => draw(canvas, simulation, roads);
+    const render = () => draw(canvas, simulation, roads, centerY);
     roads.onload = render;
     roads.src = ROADS_SRC;
 
@@ -127,7 +136,7 @@ export function TrafficMap({
       roads.onload = null;
       observer.disconnect();
     };
-  }, []);
+  }, [centerY]);
 
   // Animation: only while playing and on screen.
   useEffect(() => {
@@ -141,7 +150,7 @@ export function TrafficMap({
       last = now;
       if (simulationRef.current && roadsRef.current) {
         simulationRef.current.step(seconds);
-        draw(canvas, simulationRef.current, roadsRef.current);
+        draw(canvas, simulationRef.current, roadsRef.current, centerY);
       }
       frame = requestAnimationFrame(tick);
     };
@@ -155,7 +164,7 @@ export function TrafficMap({
       observer.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [playing]);
+  }, [centerY, playing]);
 
   return (
     <>
@@ -163,15 +172,21 @@ export function TrafficMap({
         ref={canvasRef}
         role="img"
         aria-label={alt}
-        className="h-72 w-full sm:h-96 lg:absolute lg:inset-0 lg:h-full lg:[mask-image:linear-gradient(to_right,transparent_12%,rgba(0,0,0,0.25)_38%,black_52%)]"
+        className={`w-full print:hidden ${caption ? "h-72 sm:h-96" : "h-60 sm:h-72"} lg:absolute lg:inset-0 lg:h-full lg:[mask-image:linear-gradient(to_right,transparent_12%,rgba(0,0,0,0.25)_38%,black_52%)]`}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-sign via-sign/85 to-transparent lg:block"
+        className="absolute inset-x-0 bottom-0 hidden h-48 bg-gradient-to-t from-[#06352a] to-transparent lg:block print:hidden"
       />
-      <div className="relative mx-auto flex w-full max-w-6xl items-start gap-4 px-5 pb-8 lg:justify-end">
-        <p className="max-w-md text-sm leading-6 text-white/80">
-          {caption}{" "}
+      <div className={`mx-auto flex w-full max-w-[76rem] gap-4 px-5 print:hidden ${
+          caption
+            ? "relative items-start pb-8 lg:justify-end"
+            : "absolute inset-x-0 bottom-24 items-center justify-end lg:bottom-28"
+        }`}>
+        <p
+          className={`max-w-md text-sm leading-6 text-white/80 ${caption ? "" : "rounded-full bg-[#06352a]/80 px-3 py-1"}`}
+        >
+          {caption ? `${caption} ` : null}
           <a
             href="https://www.openstreetmap.org/copyright"
             target="_blank"
@@ -186,7 +201,7 @@ export function TrafficMap({
           onClick={() => setPlaying((value) => !value)}
           aria-label={playing ? pauseLabel : playLabel}
           title={playing ? pauseLabel : playLabel}
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-white/40 text-white hover:bg-white/10"
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-white/40 bg-[#06352a]/80 text-white transition-colors hover:bg-sign"
         >
           {playing ? <Pause size={18} /> : <Play size={18} />}
         </button>

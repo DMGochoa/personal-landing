@@ -4,25 +4,24 @@ import type { ProfileContent } from "../../types";
 export const meta: ProfileContent["meta"] = {
   title: "Diego Moreno Gallón | Ingeniero de datos",
   description:
-    "Ingeniero de datos e ingeniero eléctrico en Pereira, Colombia. Plataformas de datos en la nube y una tesis de big data para cámaras de tráfico en ciudades inteligentes.",
+    "CV de Diego Moreno Gallón, ingeniero de datos en Pereira, Colombia. Pipelines y plataformas de datos en Google Cloud y AWS.",
 };
 
 export const nav: ProfileContent["nav"] = {
-  thesis: "Tesis",
   experience: "Experiencia",
   projects: "Proyectos",
-  about: "Perfil",
+  skills: "Habilidades",
   education: "Educación",
-  contact: "Contacto",
 };
 
 export const labels: ProfileContent["labels"] = {
   language: "Idioma",
-  openMenu: "Abrir menú",
-  closeMenu: "Cerrar menú",
   skipToContent: "Saltar al contenido",
+  savePdf: "Guardar como PDF",
+  backToCv: "Volver al CV",
   pauseMap: "Pausar el mapa",
   playMap: "Animar el mapa",
+  viewProject: "Ver el proyecto",
   viewCode: "Ver código",
   viewDemo: "Ver demo",
 };

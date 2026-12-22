@@ -5,7 +5,16 @@ import type { ProfileContent } from "../../types";
  * no redondear ni ampliar su alcance sin revisar la fuente.
  */
 export const thesis: ProfileContent["thesis"] = {
+  meta: {
+    title: "Big data para cámaras de tráfico | Diego Moreno Gallón",
+    description:
+      "Tesis de maestría de Diego Moreno Gallón: una arquitectura de big data que lee el tráfico de una ciudad con Kafka, Spark, PostgreSQL y visión por computador.",
+  },
   title: "Una ciudad que lee su propio tráfico",
+  mapAlt:
+    "Mapa animado de la red vial de Pereira: vehículos simulados recorren la ciudad y las cámaras se iluminan cuando detectan uno.",
+  mapCaption:
+    "Tráfico simulado sobre la red vial real de Pereira. Cada destello es una cámara leyendo una placa. Versión reducida del simulador de la tesis.",
   summary: [
     "Las cámaras de una ciudad producen más datos de los que un sistema tradicional puede procesar. Mi tesis propone una metodología para diseñar la infraestructura que los recibe, los interpreta y los convierte en respuestas.",
     "Cada componente se eligió midiendo hasta dónde sostiene la carga y dónde deja de hacerlo. El resultado es una arquitectura híbrida, probada por capas y luego de extremo a extremo en un prototipo local.",

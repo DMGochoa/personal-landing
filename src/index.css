@@ -45,3 +45,15 @@
     }
   }
 }
+
+/* Print layout of the CV: rem-based sizes shrink with the root font size. */
+@page {
+  size: A4;
+  margin: 13mm 15mm;
+}
+
+@media print {
+  html {
+    font-size: 12.5px;
+  }
+}

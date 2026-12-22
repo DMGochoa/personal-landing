@@ -5,7 +5,16 @@ import type { ProfileContent } from "../../types";
  * do not round them or widen their scope without checking the source.
  */
 export const thesis: ProfileContent["thesis"] = {
+  meta: {
+    title: "Big data for traffic cameras | Diego Moreno Gallón",
+    description:
+      "Diego Moreno Gallón's master's thesis: a big data architecture that reads a city's traffic with Kafka, Spark, PostgreSQL, and computer vision.",
+  },
   title: "A city that reads its own traffic",
+  mapAlt:
+    "Animated map of Pereira's road network: simulated vehicles cross the city and cameras light up when they detect one.",
+  mapCaption:
+    "Simulated traffic on Pereira's real road network. Each flash is a camera reading a plate. A reduced version of the thesis simulator.",
   summary: [
     "A city's cameras produce more data than a traditional system can process. My thesis proposes a methodology for designing the infrastructure that receives that data, interprets it, and turns it into answers.",
     "Each component was chosen by measuring how far it holds the load and where it stops. The result is a hybrid architecture, tested layer by layer and then end to end in a local prototype.",

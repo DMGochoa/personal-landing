@@ -23,10 +23,14 @@ export type EducationItem = {
 
 export type ProjectItem = {
   title: string;
+  /** One line under the title: type of work, result, dates. */
+  context?: string;
   description: string;
   stack: string[];
   highlights: string[];
   image?: ImageAsset;
+  /** Internal page with the full case study. */
+  pageUrl?: string;
   githubUrl?: string;
   demoUrl?: string;
 };
@@ -46,24 +50,27 @@ export type ProfileContent = {
     description: string;
   };
   nav: {
-    thesis: string;
     experience: string;
     projects: string;
-    about: string;
+    skills: string;
     education: string;
-    contact: string;
   };
   hero: {
     name: string;
     role: string;
-    subtitle: string;
-    primaryCta: string;
-    secondaryCta: string;
+    location: string;
+    summary: string[];
+    availability: string;
+  };
+  /** Own page: /projects/smart-city-cameras */
+  thesis: {
+    meta: {
+      title: string;
+      description: string;
+    };
+    title: string;
     mapAlt: string;
     mapCaption: string;
-  };
-  thesis: {
-    title: string;
     summary: string[];
     facts: Array<{ label: string; value: string }>;
     pipelineTitle: string;
@@ -77,17 +84,13 @@ export type ProfileContent = {
     title: string;
     items: ExperienceItem[];
   };
-  /** The section and its nav link stay hidden while `items` is empty. */
   projects: {
     title: string;
     items: ProjectItem[];
   };
-  about: {
+  skills: {
     title: string;
-    paragraphs: string[];
-    image?: ImageAsset;
-    toolsTitle: string;
-    tools: Array<{ area: string; items: string }>;
+    groups: Array<{ area: string; items: string }>;
   };
   education: {
     title: string;
@@ -95,17 +98,14 @@ export type ProfileContent = {
     certificationsTitle: string;
     certifications: string[];
   };
-  contact: {
-    title: string;
-    availability: string;
-  };
   labels: {
     language: string;
-    openMenu: string;
-    closeMenu: string;
     skipToContent: string;
+    savePdf: string;
+    backToCv: string;
     pauseMap: string;
     playMap: string;
+    viewProject: string;
     viewCode: string;
     viewDemo: string;
   };

@@ -1,6 +1,6 @@
 # Diego Moreno Gallon Landing Page
 
-Personal bilingual landing page and resume-style portfolio built with React, Vite, TypeScript, and Tailwind CSS.
+Personal bilingual CV and portfolio built with React, Vite, TypeScript, and Tailwind CSS.
 
 ## Requirements
 
@@ -86,4 +86,4 @@ Profile content is split by language and section:
 - `src/content/en/`
 - `src/content/es/`
 
-Each language folder has one file per section: `hero.ts`, `thesis.ts`, `experience.ts`, `projects.ts`, `about.ts`, `education.ts`, `contact.ts`, `meta.ts`, plus an `index.ts` that assembles the page content. To add a project, edit the matching `projects.ts` file for each language. Components read the structured data, so new projects do not require UI changes. The projects section stays hidden while its `items` list is empty.
+Each language folder has one file per section: `hero.ts`, `experience.ts`, `projects.ts`, `skills.ts`, `education.ts`, `thesis.ts`, `meta.ts`, plus an `index.ts` that assembles the page content. To add a project, edit the matching `projects.ts` file for each language. A project can link to its own page through `pageUrl`; the thesis at `/projects/smart-city-cameras` is the example to follow.

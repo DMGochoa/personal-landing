@@ -1,15 +1,13 @@
 import type { ProfileContent } from "../../types";
 
-/** Primer pantallazo: quién es Diego, qué hace y la leyenda del mapa animado. */
+/** Encabezado del CV. Email y perfiles están en src/components/Resume.tsx. */
 export const hero: ProfileContent["hero"] = {
   name: "Diego Moreno Gallón",
-  role: "Ingeniero de datos e ingeniero eléctrico en Pereira, Colombia",
-  subtitle:
-    "Construyo plataformas de datos en la nube que llevan la información desde donde se genera hasta donde se decide. En mi maestría lo hice con cámaras de tráfico a escala de ciudad.",
-  primaryCta: "Ver la tesis",
-  secondaryCta: "Contactarme",
-  mapAlt:
-    "Mapa animado de la red vial de Pereira: vehículos simulados recorren la ciudad y las cámaras se iluminan cuando detectan uno.",
-  mapCaption:
-    "Tráfico simulado sobre la red vial real de Pereira. Cada destello es una cámara leyendo una placa. Versión reducida del simulador de mi tesis.",
+  role: "Ingeniero de datos e ingeniero eléctrico",
+  location: "Pereira, Colombia",
+  summary: [
+    "Diseño y construyo plataformas y pipelines de datos en Google Cloud y AWS, con foco en que la información sea confiable. He llevado la analítica a proyectos de transporte limpio, investigué sobre ciudades inteligentes en mi maestría y fui profesor universitario durante más de tres años.",
+    "Fui deportista de alto rendimiento, y de ahí viene mi forma de trabajar en equipo: calma, criterio y foco en objetivos comunes.",
+  ],
+  availability: "Abierto a oportunidades en ingeniería de datos y colaboraciones técnicas.",
 };

@@ -1,11 +1,10 @@
 import type { ProfileContent } from "../../types";
-import { about } from "./about";
-import { contact } from "./contact";
 import { education } from "./education";
 import { experience } from "./experience";
 import { hero } from "./hero";
 import { labels, meta, nav } from "./meta";
 import { projects } from "./projects";
+import { skills } from "./skills";
 import { thesis } from "./thesis";
 
 /**
@@ -18,11 +17,10 @@ export const en: ProfileContent = {
   nav,
   hero,
   thesis,
-  about,
   experience,
   projects,
+  skills,
   education,
-  contact,
   labels,
 };
 
